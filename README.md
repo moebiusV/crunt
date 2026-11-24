@@ -1,4 +1,4 @@
-# cruntime
+# crunt
 
 Everything a linker needs from a target system to cross compile for it with LLVM: the system's **headers**, its
 **start files** (crt0.o, crt1.o, crtbegin.o ...), its **C library**, libm and libgcc/compiler-rt, one directory per
@@ -51,7 +51,7 @@ Take the one directory you need (`git clone --depth 1 --branch sysroots --filter
 `git sparse-checkout set linux/debian13/aarch64` and `git checkout`, fetches only that one; the whole branch is
 about 1.5 GB), then give it to the compiler as the sysroot:
 
-    clang --target=aarch64-linux-gnu --sysroot=cruntime/linux/debian13/aarch64 -fuse-ld=lld -o prog prog.c
+    clang --target=aarch64-linux-gnu --sysroot=crunt/linux/debian13/aarch64 -fuse-ld=lld -o prog prog.c
     zig cc / rustc / cmake:  --sysroot, -C link-arg=--sysroot=..., CMAKE_SYSROOT
 
 A Linux directory also holds libgcc under `usr/lib/gcc/<triple>/<version>`, which clang finds from the sysroot or
