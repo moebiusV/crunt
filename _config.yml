@@ -2,3 +2,8 @@ title: crunt
 description: Headers, start files and C libraries of Linux, Windows and the BSDs, laid out as sysroots, for cross compiling with LLVM
 # The site is this branch: the README and the license texts.  The sysroots are on the sysroots branch, which Pages does not build
 # (they are over a gigabyte, Pages has a limit of one, and they hold symbolic links that point nowhere, which Jekyll stops at).
+theme: jekyll-theme-cayman
+show_downloads: false
+markdown: kramdown
+kramdown:
+  parse_block_html: true
