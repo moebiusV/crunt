@@ -27,6 +27,8 @@ on Alpine 3.22, v151 is FreeBSD 15.1, v80 OpenBSD 8.0).  Each directory is compl
 | OS | Architectures | C library | From |
 |---|---|---|---|
 | linux/debian13 | x86_64 aarch64 armv7 arm i386 riscv64 s390x ppc64le | glibc | Debian 13 packages |
+| linux/debian12 | mipsel mips64el | glibc | Debian 12 packages (the last release with them) |
+| linux/debian10 | mips (big endian) | glibc | Debian 10 packages, from archive.debian.org (the last release with it) |
 | linux/alpine322 | x86_64 aarch64 armv7 i386 riscv64 s390x ppc64le loongarch64 | musl | Alpine 3.22 packages |
 | windows | x86_64 i386 | msvcrt | mingw-w64 (Debian packages) |
 | windows-ucrt | x86_64 | UCRT (ucrtbase, part of Windows 10 and later) | mingw-w64 (MSYS2's ucrt64 packages) |
@@ -37,7 +39,7 @@ on Alpine 3.22, v151 is FreeBSD 15.1, v80 OpenBSD 8.0).  Each directory is compl
 **macOS is not here**, and why is under Licenses below.  The tool that made these directories can still make it on
 your machine: `imp-sysroot x86_64-apple-darwin` fetches the Darwin headers and the libSystem stub from the Zig
 project, or `--apple-sdk DIR` uses the SDK of a Mac (`xcrun --show-sdk-path`).  Also not here: Cygwin (untested) and
-the Debian ports Debian 13 has dropped (mips, mipsel, mips64el).  Add a system by making its directory the same
+sparc and sparc64 (LLVM has their code generators, but lld cannot link the C library of sparc64: it stops at the relocation R_SPARC_GOTDATA_OP) and the Debian ports that no release of Debian has any more.  Add a system by making its directory the same
 way (a pull request with the recipe).
 
 Nothing is written by hand: each directory is made by `imp-sysroot` (tools/imp-sysroot of the IMP72 repository, a
@@ -263,6 +265,60 @@ Made by imp-sysroot on 2026-11-12 with the recipe `alpine:x86_64:alpine322`; not
 
 musl: MIT (usr/share/doc/musl/COPYRIGHT lists the few files under BSD and other licenses).  linux-headers: GPL-2.0 WITH Linux-syscall-note.  libgcc.a and the start files of gcc: GPL-3.0-or-later WITH GCC-exception-3.1.  Corresponding source: Alpine's aports, https://git.alpinelinux.org/aports, and https://musl.libc.org/.
 
+### linux/debian10/mips (mips-linux-gnu)
+
+Made by imp-sysroot on 2026-12-18 with the recipe `debian:mips:debian10`; nothing in it was written by hand.
+
+**Source: Debian 10 packages** (https://archive.debian.org/debian), architecture mips: the C library and its headers (libc6, libc6-dev: glibc, LGPL-2.1+), the kernel's headers (linux-libc-dev: GPL-2 with the Linux-syscall-note), libgcc and its start files (libgcc-s1, libgcc-N-dev: GPL-3 with the GCC runtime library exception).  Each package is checked against the SHA-256 of Debian's Packages index.  Taken whole.
+
+#### What was fetched
+
+- libc6_2.28-10+deb10u1_mips.deb sha256 62a8f6bbf6fe3df37b184486a64fa05047f7b812ed9da4c68086512f7f99ae66
+- libc6-dev_2.28-10+deb10u1_mips.deb sha256 62ad33a973f1c7eefdac8ecc4b94a9d2f768b32e90933b8da61853bcbe5404e6
+- libgcc1_8.3.0-6_mips.deb sha256 0e13f74ed81949bf62a6ac14391da73f2d95370fcad25a9ee9c48ddfd975b912
+- linux-libc-dev_4.19.249-2_mips.deb sha256 66b5d28d8e8645f605af5ab5b47afe2f13f95c8c134a1bba3eabd8c3e5bd3b9c
+- libgcc-8-dev_8.3.0-6_mips.deb sha256 61954ff289fcc7eabeb21f1c525f9ceb4d3c9d98e62fab365b4c8c3c1a852764
+
+#### License and source
+
+The licenses are those of the packages, in usr/share/doc/PACKAGE/copyright (glibc: LGPL-2.1-or-later with parts under BSD, ISC, GPL-2 and others, listed there; the kernel headers: GPL-2.0 WITH Linux-syscall-note; libgcc: GPL-3.0-or-later WITH GCC-exception-3.1).  LGPL and GPL binaries are here: the corresponding source of each is the Debian source package of the same name and version (`apt-get source`, or https://sources.debian.org/).
+
+### linux/debian12/mips64el (mips64el-linux-gnuabi64)
+
+Made by imp-sysroot on 2026-12-18 with the recipe `debian:mips64el:debian12`; nothing in it was written by hand.
+
+**Source: Debian 12 packages** (https://deb.debian.org/debian), architecture mips64el: the C library and its headers (libc6, libc6-dev: glibc, LGPL-2.1+), the kernel's headers (linux-libc-dev: GPL-2 with the Linux-syscall-note), libgcc and its start files (libgcc-s1, libgcc-N-dev: GPL-3 with the GCC runtime library exception).  Each package is checked against the SHA-256 of Debian's Packages index.  Taken whole.
+
+#### What was fetched
+
+- libc6_2.36-9+deb12u14_mips64el.deb sha256 316a6904b4775e6e0e82545c92ae7b955896ab5412125f873f27467d52e91046
+- libc6-dev_2.36-9+deb12u14_mips64el.deb sha256 f0d0ea27a4e5eef72010df0330ca3299b70b702a685c8ad197f2fc421f33f425
+- libgcc-s1_12.2.0-14+deb12u1_mips64el.deb sha256 b7eae32a2617f29a602052f143fce4e0769011acf3dbe2f0945d500e8fd12923
+- linux-libc-dev_6.1.176-1_mips64el.deb sha256 9adac891c466734abea603f2b2d46a393d7dcd35ce357c5101202692f169ab1b
+- libgcc-12-dev_12.2.0-14+deb12u1_mips64el.deb sha256 94aba9432214387ab343a723ad12835cc9d4bb851da80c077df8c3d41353c791
+
+#### License and source
+
+The licenses are those of the packages, in usr/share/doc/PACKAGE/copyright (glibc: LGPL-2.1-or-later with parts under BSD, ISC, GPL-2 and others, listed there; the kernel headers: GPL-2.0 WITH Linux-syscall-note; libgcc: GPL-3.0-or-later WITH GCC-exception-3.1).  LGPL and GPL binaries are here: the corresponding source of each is the Debian source package of the same name and version (`apt-get source`, or https://sources.debian.org/).
+
+### linux/debian12/mipsel (mipsel-linux-gnu)
+
+Made by imp-sysroot on 2026-12-18 with the recipe `debian:mipsel:debian12`; nothing in it was written by hand.
+
+**Source: Debian 12 packages** (https://deb.debian.org/debian), architecture mipsel: the C library and its headers (libc6, libc6-dev: glibc, LGPL-2.1+), the kernel's headers (linux-libc-dev: GPL-2 with the Linux-syscall-note), libgcc and its start files (libgcc-s1, libgcc-N-dev: GPL-3 with the GCC runtime library exception).  Each package is checked against the SHA-256 of Debian's Packages index.  Taken whole.
+
+#### What was fetched
+
+- libc6_2.36-9+deb12u14_mipsel.deb sha256 c1857cd91fd59d63c8fbd75b7a64397af81153d5a9972dfd2872e6764fbbb6a1
+- libc6-dev_2.36-9+deb12u14_mipsel.deb sha256 97f8f0ba46d20f4ea4cdd4b182032ce37c0a23c0de8408fc08299b4fe23f2edd
+- libgcc-s1_12.2.0-14+deb12u1_mipsel.deb sha256 7f37e54a4d555eaf1bc7752b83768fcda526032755ffada77cd1ad79be181afc
+- linux-libc-dev_6.1.176-1_mipsel.deb sha256 4a4ebf3edddd011aea4e628edba7707a0966de0ae264e5de7351a8a63cce0ea9
+- libgcc-12-dev_12.2.0-14+deb12u1_mipsel.deb sha256 3255a03db0fda8ff201c949de2dc48dc9a0cb2b138216e00c1db5293db9fe054
+
+#### License and source
+
+The licenses are those of the packages, in usr/share/doc/PACKAGE/copyright (glibc: LGPL-2.1-or-later with parts under BSD, ISC, GPL-2 and others, listed there; the kernel headers: GPL-2.0 WITH Linux-syscall-note; libgcc: GPL-3.0-or-later WITH GCC-exception-3.1).  LGPL and GPL binaries are here: the corresponding source of each is the Debian source package of the same name and version (`apt-get source`, or https://sources.debian.org/).
+
 ### linux/debian13/aarch64 (aarch64-linux-gnu)
 
 Made by imp-sysroot on 2026-11-12 with the recipe `debian:arm64:debian13`; nothing in it was written by hand.
@@ -466,22 +522,6 @@ Made by imp-sysroot on 2026-11-12 with the recipe `mingw:i686`; nothing in it wa
 
 mingw-w64 is public domain, ZPL-2.1 and BSD-style by file (usr/share/doc/mingw-w64-*/copyright); libgcc and the start files: GPL-3.0-or-later WITH GCC-exception-3.1.  Corresponding source: the Debian source packages mingw-w64 and gcc-mingw-w64 (https://sources.debian.org/).
 
-### windows/x86_64 (x86_64-w64-mingw32)
-
-Made by imp-sysroot on 2026-11-12 with the recipe `mingw:x86-64`; nothing in it was written by hand.
-
-**Source: Debian packages of mingw-w64** (https://deb.debian.org/debian): mingw-w64-x86-64-dev and mingw-w64-common (the headers and import libraries of Windows, the msvcrt start files crt2.o, libmingw32.a: public domain, ZPL-2.1 and BSD-style licenses, see usr/share/doc), and from gcc-mingw-w64-x86-64-win32 only libgcc.a, libgcc_eh.a and the start files crtbegin.o and crtend.o (GPL-3 with the GCC runtime library exception).  Checked against the SHA-256 of Debian's Packages index.
-
-#### What was fetched
-
-- mingw-w64-x86-64-dev_12.0.0-5_all.deb sha256 0bf89cf7454cccb49cd2a46a6f7b33896f6ae3a1a2fe33e02c40be6155bbb385
-- mingw-w64-common_12.0.0-5_all.deb sha256 97dce5d0d8aff1cade4786ad4ef5078345477a598829afcac2e7f2fbc5399990
-- gcc-mingw-w64-x86-64-win32_14.2.0-19+27+b1_amd64.deb sha256 a4d7abc5c9c97380eeac348d3b94d522a04e80028bb825cd44df09d9ba90092f
-
-#### License and source
-
-mingw-w64 is public domain, ZPL-2.1 and BSD-style by file (usr/share/doc/mingw-w64-*/copyright); libgcc and the start files: GPL-3.0-or-later WITH GCC-exception-3.1.  Corresponding source: the Debian source packages mingw-w64 and gcc-mingw-w64 (https://sources.debian.org/).
-
 ### windows-ucrt/x86_64 (x86_64-w64-mingw32-ucrt)
 
 Made by imp-sysroot on 2026-11-13 with the recipe `msys2:ucrt64`; nothing in it was written by hand.
@@ -498,5 +538,21 @@ Made by imp-sysroot on 2026-11-13 with the recipe `msys2:ucrt64`; nothing in it 
 #### License and source
 
 mingw-w64: ZPL-2.1 (the crt), ZPL-2.1 and LGPL-2.1-or-later (the headers), MIT and BSD-3-Clause (winpthreads), and GPL-3.0-or-later WITH GCC-exception-3.1 (libgcc and its start files), as each package says; the texts of the licenses the packages carry are under share/licenses.  Corresponding source: the PKGBUILDs and sources of https://github.com/msys2/MINGW-packages.
+
+### windows/x86_64 (x86_64-w64-mingw32)
+
+Made by imp-sysroot on 2026-11-12 with the recipe `mingw:x86-64`; nothing in it was written by hand.
+
+**Source: Debian packages of mingw-w64** (https://deb.debian.org/debian): mingw-w64-x86-64-dev and mingw-w64-common (the headers and import libraries of Windows, the msvcrt start files crt2.o, libmingw32.a: public domain, ZPL-2.1 and BSD-style licenses, see usr/share/doc), and from gcc-mingw-w64-x86-64-win32 only libgcc.a, libgcc_eh.a and the start files crtbegin.o and crtend.o (GPL-3 with the GCC runtime library exception).  Checked against the SHA-256 of Debian's Packages index.
+
+#### What was fetched
+
+- mingw-w64-x86-64-dev_12.0.0-5_all.deb sha256 0bf89cf7454cccb49cd2a46a6f7b33896f6ae3a1a2fe33e02c40be6155bbb385
+- mingw-w64-common_12.0.0-5_all.deb sha256 97dce5d0d8aff1cade4786ad4ef5078345477a598829afcac2e7f2fbc5399990
+- gcc-mingw-w64-x86-64-win32_14.2.0-19+27+b1_amd64.deb sha256 a4d7abc5c9c97380eeac348d3b94d522a04e80028bb825cd44df09d9ba90092f
+
+#### License and source
+
+mingw-w64 is public domain, ZPL-2.1 and BSD-style by file (usr/share/doc/mingw-w64-*/copyright); libgcc and the start files: GPL-3.0-or-later WITH GCC-exception-3.1.  Corresponding source: the Debian source packages mingw-w64 and gcc-mingw-w64 (https://sources.debian.org/).
 
 <!-- provenance:end -->
