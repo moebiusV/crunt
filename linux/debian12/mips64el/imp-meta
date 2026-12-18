@@ -1,0 +1,10 @@
+triple mips64el-linux-gnuabi64
+os linux/debian12
+arch mips64el
+recipe debian:mips64el:debian12
+date 2026-12-18T07:13:25Z
+from libc6_2.36-9+deb12u14_mips64el.deb sha256 316a6904b4775e6e0e82545c92ae7b955896ab5412125f873f27467d52e91046
+from libc6-dev_2.36-9+deb12u14_mips64el.deb sha256 f0d0ea27a4e5eef72010df0330ca3299b70b702a685c8ad197f2fc421f33f425
+from libgcc-s1_12.2.0-14+deb12u1_mips64el.deb sha256 b7eae32a2617f29a602052f143fce4e0769011acf3dbe2f0945d500e8fd12923
+from linux-libc-dev_6.1.176-1_mips64el.deb sha256 9adac891c466734abea603f2b2d46a393d7dcd35ce357c5101202692f169ab1b
+from libgcc-12-dev_12.2.0-14+deb12u1_mips64el.deb sha256 94aba9432214387ab343a723ad12835cc9d4bb851da80c077df8c3d41353c791

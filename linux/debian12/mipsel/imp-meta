@@ -1,0 +1,10 @@
+triple mipsel-linux-gnu
+os linux/debian12
+arch mipsel
+recipe debian:mipsel:debian12
+date 2026-12-18T07:14:43Z
+from libc6_2.36-9+deb12u14_mipsel.deb sha256 c1857cd91fd59d63c8fbd75b7a64397af81153d5a9972dfd2872e6764fbbb6a1
+from libc6-dev_2.36-9+deb12u14_mipsel.deb sha256 97f8f0ba46d20f4ea4cdd4b182032ce37c0a23c0de8408fc08299b4fe23f2edd
+from libgcc-s1_12.2.0-14+deb12u1_mipsel.deb sha256 7f37e54a4d555eaf1bc7752b83768fcda526032755ffada77cd1ad79be181afc
+from linux-libc-dev_6.1.176-1_mipsel.deb sha256 4a4ebf3edddd011aea4e628edba7707a0966de0ae264e5de7351a8a63cce0ea9
+from libgcc-12-dev_12.2.0-14+deb12u1_mipsel.deb sha256 3255a03db0fda8ff201c949de2dc48dc9a0cb2b138216e00c1db5293db9fe054

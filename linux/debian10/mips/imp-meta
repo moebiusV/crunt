@@ -1,0 +1,10 @@
+triple mips-linux-gnu
+os linux/debian10
+arch mips
+recipe debian:mips:debian10
+date 2026-12-18T07:14:34Z
+from libc6_2.28-10+deb10u1_mips.deb sha256 62a8f6bbf6fe3df37b184486a64fa05047f7b812ed9da4c68086512f7f99ae66
+from libc6-dev_2.28-10+deb10u1_mips.deb sha256 62ad33a973f1c7eefdac8ecc4b94a9d2f768b32e90933b8da61853bcbe5404e6
+from libgcc1_8.3.0-6_mips.deb sha256 0e13f74ed81949bf62a6ac14391da73f2d95370fcad25a9ee9c48ddfd975b912
+from linux-libc-dev_4.19.249-2_mips.deb sha256 66b5d28d8e8645f605af5ab5b47afe2f13f95c8c134a1bba3eabd8c3e5bd3b9c
+from libgcc-8-dev_8.3.0-6_mips.deb sha256 61954ff289fcc7eabeb21f1c525f9ceb4d3c9d98e62fab365b4c8c3c1a852764
